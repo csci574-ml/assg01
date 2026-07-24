@@ -1,6 +1,6 @@
 import pytest
 import numpy as np
-from assg_tasks import rmse
+from assg.tasks import rmse
 
 def test_case1():
     y_pred = np.array([.9, 0.2, 0.1, .4, .9])

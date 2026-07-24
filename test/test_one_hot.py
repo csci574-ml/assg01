@@ -1,7 +1,7 @@
 import pytest
 import random
 import numpy as np
-from assg_tasks import one_hot
+from assg.tasks import one_hot
 
 
 def test_example_case():

@@ -61,14 +61,14 @@ $(assg_doc) : README.md
 ##
 .PHONY : unit-tests
 unit-tests :
-	python -m twisted.trial test_assg_tasks.test_basic_sigmoid
-	python -m twisted.trial test_assg_tasks.test_sigmoid
-	python -m twisted.trial test_assg_tasks.test_sigmoid_grad
-	python -m twisted.trial test_assg_tasks.test_standard_scalar
-	python -m twisted.trial test_assg_tasks.test_softmax
-	python -m twisted.trial test_assg_tasks.test_one_hot
-	python -m twisted.trial test_assg_tasks.test_mae
-	python -m twisted.trial test_assg_tasks.test_rmse
+	python3 -m pytest -v -s test/test_basic_sigmoid.py
+	python3 -m pytest -v -s test/test_sigmoid.py
+	python3 -m pytest -v -s test/test_sigmoid_grad.py
+	python3 -m pytest -v -s test/test_standard_scalar.py
+	python3 -m pytest -v -s test/test_softmax.py
+	python3 -m pytest -v -s test/test_one_hot.py
+	python3 -m pytest -v -s test/test_mae.py
+	python3 -m pytest -v -s test/test_rmse.py
 	
 
 ## clean        : Remove auto-generated files for a completely

@@ -1,6 +1,6 @@
 import pytest
 import numpy as np
-from assg_tasks import sigmoid
+from assg.tasks import sigmoid
 
 
 def test_input_scalar():

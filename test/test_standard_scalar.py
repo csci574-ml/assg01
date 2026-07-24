@@ -1,6 +1,6 @@
 import pytest
 import numpy as np
-from assg_tasks import standard_scalar
+from assg.tasks import standard_scalar
 
 
 def test_matrix():

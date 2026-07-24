@@ -1,7 +1,7 @@
 import pytest
 import random
 import numpy as np
-from assg_tasks import mae
+from assg.tasks import mae
 
 
 def test_case1():

@@ -1,6 +1,6 @@
 import pytest
 import numpy as np
-from assg_tasks import softmax
+from assg.tasks import softmax
 
 
 def test_matrix():

@@ -1,6 +1,6 @@
 import pytest
 import numpy as np
-from assg_tasks import basic_sigmoid
+from assg.tasks import basic_sigmoid
 
 
 def test_input_3():
