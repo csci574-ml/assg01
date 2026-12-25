@@ -18,7 +18,7 @@ def basic_sigmoid(x):
     """
     # your implementation of task 1.1 goes here, don't forget to return the
     # correct result instead of the stub/default answer of 0.0 here
-    return 0.0
+    return 1.0 / (1.0 + math.exp(-x))
 
 def sigmoid(x):
     """Compute sigmoid of the input parameter x and return. In this version
@@ -36,7 +36,8 @@ def sigmoid(x):
       calculation of the sigmoid for all values given as input.
     """
     # your implementation of task 1.1 goes here
-    return np.array([0])
+    s = 1.0 / (1.0 + np.exp(-x))
+    return s
 
 def sigmoid_grad(x):
     """Compute the gradient (also called the slope or derivative) of the sigmoid function with respect
@@ -53,7 +54,9 @@ def sigmoid_grad(x):
     
     """
     # your implementaiton of task 1.2 goes here
-    return np.array([0])
+    s = sigmoid(x)
+    ds = s * (1.0 - s)
+    return ds
 
 def standard_scalar(x):
     """Implement the standard feature scaling operation on the input array
@@ -75,7 +78,10 @@ def standard_scalar(x):
       The vector also has shape (m,)
     """
     # your implementation of task 1.3 goes here
-    return np.array([0]), np.array([0]), np.array([0])
+    mu = np.mean(x, axis=0)
+    sigma = np.std(x, axis=0)
+    x_scaled = (x - mu) / sigma
+    return x_scaled, mu, sigma
 
 def softmax(x):
     """Calculates the softmax for each row of the input 2-D tensor matrix x.
@@ -92,7 +98,10 @@ def softmax(x):
     s - A numpy matrix with the same shape (m, n) as the input argument x, with the computed softmax of x
     """
     # your implementation of task 1.4 goes here
-    return np.array([0])
+    x_exp = np.exp(x)
+    x_sum = np.sum(x_exp, axis=1, keepdims=True)
+    s = x_exp / x_sum
+    return s
 
 def one_hot(category):
     """One hot encode a numpy array of string categorical data.  This function
@@ -112,7 +121,12 @@ def one_hot(category):
       unique categories found in the input.
     """
     # your implementation of task 1.5 goes here
-    return np.array([0])
+    categories = np.unique(category)
+    one_hot_array = np.zeros((category.shape[0], categories.shape[0]))
+    for i, value in enumerate(category):
+        col = np.where(categories == value)[0][0]
+        one_hot_array[i, col] = 1.0
+    return one_hot_array
 
 def mae(y_pred, y_true):
     """This function computes the L1 loss.  We expect 2 vectors of the
@@ -128,7 +142,9 @@ def mae(y_pred, y_true):
     loss - the value of the L1 (absolute value) loss function for y_pred and y_true
     """
     # your implementation of task 2.1 goes here
-    return 0.0
+    n = y_pred.shape[0]
+    loss = np.sum(np.abs(y_pred - y_true)) / n
+    return loss
 
 def rmse(y_pred, y_true):
     """This function computes the mean squared error / L2 loss function.  We expect 2 vectors of the
@@ -144,4 +160,7 @@ def rmse(y_pred, y_true):
     loss - the value of the L2 / MSE loss function for y_pred and y_true
     """
     # your implementation of task 2.2 goes here
-    return 0.0
+    n = y_pred.shape[0]
+    diff = y_pred - y_true
+    loss = np.sqrt(np.dot(diff, diff) / n)
+    return loss
